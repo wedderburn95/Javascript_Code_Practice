@@ -1,4 +1,8 @@
 function twoSum(nums, target) {
+  if (!Array.isArray || nums.length < 2) {
+    return null;
+  }
+
   const numMap = new Map();
 
   for (let i = 0; i < nums.length; i++) {
@@ -10,7 +14,10 @@ function twoSum(nums, target) {
     }
     numMap.set(currentNum, i);
   }
-  return [];
+
+  // Explicitly signal: no solution
+  return null;
+  //return []; Purpose: Fallback if no pair exists. But returning [] is weaker. It doesn't show the error.
 }
 
 const nums = [2, 7, 11, 15];
